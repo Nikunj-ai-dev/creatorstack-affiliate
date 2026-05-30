@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorStack Affiliates — Earn With Every Share</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- reCAPTCHA loaded dynamically after environment variables are injected -->
+<style>
+:root{
+  --bg:#FAFAF6;--surface:#FFFFFF;--surface-2:#F4F1EA;
+  --border:#E8E3D9;--border-2:#D8D2C6;
+  --primary:#1C1835;--primary-hover:#2D2850;
+  --accent:#C8882E;--accent-light:#FDF4E3;--accent-hover:#A87023;
+  --text:#1A1714;--text-2:#5C5650;--text-3:#9C9086;
+  --success:#2A7A45;--success-light:#E8F7EE;
+  --error:#C0392B;--error-light:#FEE9E7;
+  --standard:#6E7591;--standard-light:#F0F1F8;
+  --growth:#B8762A;--growth-light:#FEF4E0;
+  --elite:#1F6B45;--elite-light:#E8F7EE;
+  --shadow-sm:0 1px 3px rgba(28,24,53,.07),0 1px 2px rgba(28,24,53,.05);
+  --shadow-md:0 4px 12px rgba(28,24,53,.08),0 2px 4px rgba(28,24,53,.04);
+  --shadow-lg:0 12px 28px rgba(28,24,53,.10),0 4px 8px rgba(28,24,53,.06);
+  --shadow-xl:0 24px 48px rgba(28,24,53,.12),0 8px 16px rgba(28,24,53,.07);
+  --r:14px;--r-sm:8px;--r-lg:20px;--r-xl:28px;--t:.22s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+.serif{font-family:'Cormorant Garamond',serif}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+img{max-width:100%;display:block}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(250,250,246,.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem;color:var(--primary)}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.875rem;border:none;outline:none;cursor:pointer;transition:var(--t);border-radius:10px;padding:10px 20px;white-space:nowrap}
+.btn-ghost{background:transparent;color:var(--text-2);padding:10px 16px}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text)}
+.btn-outline{background:transparent;border:1.5px solid var(--border-2);color:var(--primary)}
+.btn-outline:hover{border-color:var(--primary);background:var(--surface)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-accent:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-accent:disabled{opacity:.6;cursor:not-allowed;transform:none!important}
+.btn-lg{padding:14px 32px;font-size:1rem;border-radius:12px}
+.btn-full{width:100%}
+
+/* HERO */
+.hero{padding:100px 5% 80px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(200,136,46,.10) 0%,rgba(28,24,53,.04) 60%,transparent 100%);pointer-events:none}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-light);border:1px solid rgba(200,136,46,.2);border-radius:100px;padding:6px 16px;font-size:.8rem;font-weight:600;color:var(--accent);margin-bottom:28px;animation:fadeDown .6s ease}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5.2rem);font-weight:700;line-height:1.08;color:var(--primary);max-width:820px;animation:fadeDown .7s ease .1s both;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero-sub{margin-top:24px;font-size:clamp(1rem,2vw,1.18rem);color:var(--text-2);max-width:560px;line-height:1.7;animation:fadeDown .7s ease .2s both}
+.hero-actions{display:flex;gap:12px;margin-top:40px;flex-wrap:wrap;justify-content:center;animation:fadeDown .7s ease .3s both}
+.scroll-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--accent),transparent);animation:scrollPulse 2s ease-in-out infinite;margin-top:72px}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+/* STATS BAR */
+.stats-bar{background:var(--primary);padding:32px 5%;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0}
+.stat-item{display:flex;flex-direction:column;align-items:center;padding:12px 40px;border-right:1px solid rgba(255,255,255,.12)}
+.stat-item:last-child{border-right:none}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#fff;line-height:1}
+.stat-val span{color:var(--accent)}
+.stat-lbl{font-size:.78rem;color:rgba(255,255,255,.55);margin-top:4px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+
+/* SECTIONS */
+section{padding:88px 5%}
+.section-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.section-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--accent);display:block}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;line-height:1.15;color:var(--primary);max-width:640px;letter-spacing:-.01em}
+.section-sub{margin-top:14px;font-size:1.05rem;color:var(--text-2);max-width:560px;line-height:1.7}
+.centered{text-align:center;align-items:center}
+.centered .section-title,.centered .section-sub{margin-left:auto;margin-right:auto}
+.centered .section-eyebrow::before{display:none}
+.section-header{display:flex;flex-direction:column;margin-bottom:60px}
+
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:56px}
+.step-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:36px 28px;position:relative;overflow:hidden;transition:var(--t)}
+.step-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;color:var(--border);line-height:1;position:absolute;top:20px;right:24px}
+.step-icon{width:48px;height:48px;background:var(--accent-light);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+.step-card h3{font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:10px}
+.step-card p{font-size:.9rem;color:var(--text-2);line-height:1.65}
+
+/* TIERS */
+.tiers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.tier-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--r-xl);padding:36px 32px 32px;position:relative;transition:var(--t);overflow:hidden}
+.tier-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-xl)}
+.tier-card.tier-growth{border-color:rgba(184,118,42,.4)}
+.tier-card.tier-elite{border-color:rgba(31,107,69,.4)}
+.tier-badge-label{display:inline-flex;align-items:center;gap:8px;border-radius:100px;padding:6px 14px;font-size:.78rem;font-weight:700;margin-bottom:24px}
+.tier-standard .tier-badge-label{background:var(--standard-light);color:var(--standard)}
+.tier-growth .tier-badge-label{background:var(--growth-light);color:var(--growth)}
+.tier-elite .tier-badge-label{background:var(--elite-light);color:var(--elite)}
+.tier-commission{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:700;line-height:1;color:var(--primary);margin-bottom:6px}
+.tier-commission span{font-size:1.5rem;font-weight:500;color:var(--text-2)}
+.tier-desc{font-size:.875rem;color:var(--text-2);margin-bottom:24px;line-height:1.6}
+.tier-divider{height:1px;background:var(--border);margin:24px 0}
+.tier-features{display:flex;flex-direction:column;gap:10px}
+.tier-feat{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--text-2)}
+.tier-feat::before{content:'✓';width:20px;height:20px;min-width:20px;background:var(--success-light);color:var(--success);border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tier-card.tier-growth .tier-feat::before{background:var(--growth-light);color:var(--growth)}
+.tier-card.tier-elite .tier-feat::before{background:var(--elite-light);color:var(--elite)}
+.tier-upgrade{display:flex;align-items:center;gap:8px;background:var(--surface-2);border-radius:10px;padding:10px 14px;margin-top:20px;font-size:.78rem;font-weight:600;color:var(--text-2)}
+.tier-upgrade .dot{width:6px;height:6px;border-radius:50%;background:var(--text-3)}
+
+/* SCROLL STRIP */
+.featured-strip{background:var(--primary);padding:24px 5%;overflow:hidden;position:relative}
+.strip-track{display:flex;gap:48px;align-items:center;animation:stripScroll 22s linear infinite;white-space:nowrap}
+.strip-item{display:flex;align-items:center;gap:12px;font-size:.875rem;font-weight:500;color:rgba(255,255,255,.7);flex-shrink:0}
+.strip-item span{color:var(--accent)}
+.strip-sep{color:rgba(255,255,255,.2);font-size:1.2rem}
+@keyframes stripScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* REWARDS */
+.rewards-section{background:var(--surface-2)}
+.rewards-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.reward-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;display:flex;align-items:flex-start;gap:20px;transition:var(--t)}
+.reward-card:hover{box-shadow:var(--shadow-md)}
+.reward-icon{width:52px;height:52px;min-width:52px;background:var(--accent-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.reward-content h3{font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:8px}
+.reward-content p{font-size:.875rem;color:var(--text-2);line-height:1.6}
+.rewards-cta{margin-top:40px;background:linear-gradient(135deg,var(--primary),#2D2850);border-radius:var(--r-lg);padding:40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rewards-cta h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:#fff;max-width:460px;line-height:1.3}
+.rewards-cta h3 em{font-style:italic;color:var(--accent)}
+
+/* FAQ */
+.faq-list{max-width:760px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:first-child{border-top:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;text-align:left;cursor:pointer;font-size:1rem;font-weight:600;color:var(--primary);transition:var(--t)}
+.faq-q:hover{color:var(--accent)}
+.faq-q .icon{width:28px;height:28px;min-width:28px;background:var(--surface-2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;transition:var(--t);color:var(--text-3)}
+.faq-item.open .faq-q .icon{transform:rotate(45deg);background:var(--accent-light);color:var(--accent)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-item.open .faq-a{max-height:400px}
+.faq-a-inner{padding-bottom:22px;font-size:.925rem;color:var(--text-2);line-height:1.75}
+
+/* CTA */
+.cta-section{text-align:center;background:linear-gradient(135deg,rgba(200,136,46,.06),rgba(28,24,53,.04));border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* FOOTER */
+footer{background:var(--primary);padding:48px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#fff}
+.footer-logo span{color:var(--accent)}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap}
+.footer-links a{font-size:.875rem;color:rgba(255,255,255,.5);transition:var(--t)}
+.footer-links a:hover{color:rgba(255,255,255,.9)}
+.footer-copy{font-size:.78rem;color:rgba(255,255,255,.35)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(28,24,53,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:var(--surface);border-radius:var(--r-xl);padding:40px;width:100%;max-width:480px;box-shadow:var(--shadow-xl);transform:translateY(16px) scale(.98);transition:transform .3s ease;max-height:92vh;overflow-y:auto}
+.modal-overlay.active .modal{transform:translateY(0) scale(1)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px}
+.modal-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--primary)}
+.modal-close{width:36px;height:36px;background:var(--surface-2);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-2);cursor:pointer;transition:var(--t);flex-shrink:0}
+.modal-close:hover{background:var(--border);color:var(--text)}
+
+/* STEPS INDICATOR */
+.step-indicator{display:flex;align-items:center;gap:8px;margin-bottom:28px}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:var(--t)}
+.step-dot.active{background:var(--accent);transform:scale(1.3)}
+.step-dot.done{background:var(--success)}
+.step-lbl{font-size:.78rem;color:var(--text-3);margin-left:4px;font-weight:600}
+.form-step{display:none}
+.form-step.active{display:block}
+
+/* FORM */
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:.82rem;font-weight:700;color:var(--text-2);margin-bottom:8px;letter-spacing:.02em}
+.form-label span{color:var(--error)}
+.form-input,.form-select{width:100%;padding:12px 16px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem;color:var(--text);outline:none;transition:var(--t)}
+.form-input:focus,.form-select:focus{border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 3px rgba(28,24,53,.06)}
+.form-input::placeholder{color:var(--text-3)}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%239C9086' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:calc(100% - 14px) center;cursor:pointer;padding-right:36px}
+.phone-row{display:grid;grid-template-columns:90px 1fr;gap:10px}
+.form-hint{font-size:.78rem;color:var(--text-3);margin-top:6px}
+
+/* OTP */
+.otp-grid{display:flex;gap:10px;justify-content:center;margin:24px 0}
+.otp-cell{width:48px;height:56px;border:1.5px solid var(--border);border-radius:10px;background:var(--bg);text-align:center;font-size:1.4rem;font-weight:700;color:var(--primary);outline:none;transition:var(--t)}
+.otp-cell:focus{border-color:var(--primary);background:var(--surface);box-shadow:0 0 0 3px rgba(28,24,53,.06)}
+.otp-info{text-align:center;font-size:.875rem;color:var(--text-2);margin-bottom:16px;line-height:1.6}
+.otp-info strong{color:var(--primary)}
+.resend-btn{background:none;border:none;color:var(--accent);font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:underline}
+
+/* SUCCESS */
+.success-anim{text-align:center;padding:20px 0}
+.success-circle{width:80px;height:80px;background:linear-gradient(135deg,var(--success-light),#d4f4e0);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 24px;animation:popIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes popIn{from{transform:scale(0)}to{transform:scale(1)}}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--primary);margin-bottom:12px}
+.success-sub{font-size:.9rem;color:var(--text-2);line-height:1.7;margin-bottom:28px}
+
+/* ALERT */
+.alert{padding:13px 16px;border-radius:var(--r-sm);font-size:.875rem;margin-bottom:16px;display:none;line-height:1.5}
+.alert.show{display:block}
+.alert-error{background:var(--error-light);color:var(--error);border:1px solid rgba(192,57,43,.2)}
+.alert-success{background:var(--success-light);color:var(--success);border:1px solid rgba(42,122,69,.2)}
+.alert-info{background:var(--accent-light);color:var(--accent-hover);border:1px solid rgba(200,136,46,.2)}
+.alert-warning{background:#FEF0E3;color:#D97A04;border:1px solid rgba(217,122,4,.2)}
+
+/* RECAPTCHA V2 CHALLENGE */
+.recaptcha-challenge{background:var(--surface);border-radius:var(--r-xl);padding:40px;width:100%;max-width:500px;box-shadow:var(--shadow-xl);text-align:center;margin:0 auto}
+.recaptcha-challenge h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--primary);margin-bottom:16px}
+.recaptcha-challenge p{font-size:.875rem;color:var(--text-2);margin-bottom:24px;line-height:1.6}
+.g_recaptcha_frame{margin:20px auto!important}
+.recaptcha-actions{display:flex;gap:10px;margin-top:20px;justify-content:center;flex-wrap:wrap}
+.ip-blocked-alert{text-align:center;padding:40px}
+.ip-blocked-alert h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--error);margin-bottom:12px}
+.ip-blocked-alert p{font-size:.875rem;color:var(--text-2);line-height:1.6;margin-bottom:20px}
+
+/* NO SUPABASE BANNER */
+.no-config-banner{background:var(--error-light);border-bottom:2px solid var(--error);padding:14px 5%;display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.no-config-banner.show{display:flex}
+.no-config-banner p{font-size:.875rem;color:var(--error);font-weight:600}
+.no-config-banner a{background:var(--error);color:#fff;padding:8px 16px;border-radius:8px;font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap}
+
+/* LOADING */
+#app-loading{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .4s ease}
+#app-loading.hidden{opacity:0;pointer-events:none}
+.spin{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .stats-bar{flex-direction:column}
+  .stat-item{padding:12px 24px;border-right:none;border-bottom:1px solid rgba(255,255,255,.12)}
+  .stat-item:last-child{border-bottom:none}
+  .rewards-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  section{padding:64px 5%}
+  nav{padding:0 5%}
+  .hero{padding:72px 5% 60px}
+  .hero-actions{flex-direction:column;width:100%}
+  .hero-actions .btn{width:100%}
+  .modal{padding:28px 20px}
+  .rewards-cta{flex-direction:column;text-align:center}
+  .nav-links .btn-ghost{display:none}
+}
+@media(max-width:460px){
+  .otp-cell{width:40px;height:50px;font-size:1.2rem}
+  .tier-card{padding:28px 20px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="app-loading">
+  <div class="nav-logo serif" style="font-size:1.6rem;color:var(--primary);font-family:'Cormorant Garamond',serif">Creator<span style="color:var(--accent)">Stack</span></div>
+  <div class="spin"></div>
+</div>
+
+<!-- NO CONFIG BANNER -->
+<div class="no-config-banner" id="noConfigBanner">
+  <p>⚠️ Supabase is not configured. The portal won't work until you add your credentials.</p>
+  <button onclick="openModal('configModal')" style="background:var(--error);color:#fff;padding:8px 16px;border-radius:8px;font-size:.82rem;font-weight:700;text-decoration:none;white-space:nowrap;border:none;cursor:pointer;">Configure Now →</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Creator<span>Stack</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#how-it-works" class="btn btn-ghost">How It Works</a>
+    <a href="#tiers" class="btn btn-ghost">Commission</a>
+    <a href="#faq" class="btn btn-ghost">FAQ</a>
+    <button class="btn btn-outline" id="loginBtn">Login</button>
+    <button class="btn btn-accent" id="joinBtn">Apply Now →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">🚀 Now Open — Affiliate Program 2025</div>
+  <h1 class="serif">Earn Up To <em>40%</em> On Every<br>Sale You Drive</h1>
+  <p class="hero-sub">Join hundreds of creators, freelancers and side-hustlers earning passive income by sharing CreatorStack products with their audience.</p>
+  <div class="hero-actions">
+    <button class="btn btn-accent btn-lg" id="heroJoinBtn">Apply as Affiliate →</button>
+    <button class="btn btn-outline btn-lg" id="heroLoginBtn">Login to Dashboard</button>
+  </div>
+  <div class="scroll-line"></div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-val">500<span>+</span></div><div class="stat-lbl">Active Affiliates</div></div>
+  <div class="stat-item"><div class="stat-val">₹<span>50L+</span></div><div class="stat-lbl">Total Paid Out</div></div>
+  <div class="stat-item"><div class="stat-val">3</div><div class="stat-lbl">Tier Levels</div></div>
+  <div class="stat-item"><div class="stat-val">40<span>%</span></div><div class="stat-lbl">Max Commission</div></div>
+</div>
+
+<!-- STRIP -->
+<div class="featured-strip">
+  <div class="strip-track">
+    <div class="strip-item">🎯 Share unique links <span>earn per sale</span></div><div class="strip-sep">•</div>
+    <div class="strip-item">🎁 <span>100+ monthly sales</span> = gifts, trips & more</div><div class="strip-sep">•</div>
+    <div class="strip-item">⚡ Instant commission tracking <span>in your dashboard</span></div><div class="strip-sep">•</div>
+    <div class="strip-item">🏆 Auto-upgrade to <span>Elite at 100 sales</span></div><div class="strip-sep">•</div>
+    <div class="strip-item">💳 Payout <span>directly to your bank</span></div><div class="strip-sep">•</div>
+    <div class="strip-item">🎯 Share unique links <span>earn per sale</span></div><div class="strip-sep">•</div>
+    <div class="strip-item">🎁 <span>100+ monthly sales</span> = gifts, trips & more</div><div class="strip-sep">•</div>
+    <div class="strip-item">⚡ Instant commission tracking <span>in your dashboard</span></div><div class="strip-sep">•</div>
+    <div class="strip-item">🏆 Auto-upgrade to <span>Elite at 100 sales</span></div><div class="strip-sep">•</div>
+    <div class="strip-item">💳 Payout <span>directly to your bank</span></div><div class="strip-sep">•</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="section-header centered">
+    <div class="section-eyebrow">Process</div>
+    <h2 class="section-title serif">Simple to start. Powerful to scale.</h2>
+    <p class="section-sub">Four easy steps to start earning with CreatorStack.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card"><div class="step-num">01</div><div class="step-icon">📝</div><h3>Apply & Get Verified</h3><p>Fill your details, verify your email via OTP, and add your bank account. Approvals happen fast.</p></div>
+    <div class="step-card"><div class="step-num">02</div><div class="step-icon">🔗</div><h3>Get Your Unique Links</h3><p>Your dashboard shows a personalised affiliate link for every CreatorStack product. Just copy & share.</p></div>
+    <div class="step-card"><div class="step-num">03</div><div class="step-icon">🎟</div><h3>Create Custom Coupons</h3><p>Issue discount coupons to your audience. Track which coupon converts best, right from your dashboard.</p></div>
+    <div class="step-card"><div class="step-num">04</div><div class="step-icon">💸</div><h3>Earn & Request Payout</h3><p>Watch commissions stack up in real-time. Request a payout anytime — it goes straight to your bank.</p></div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section id="tiers" style="background:var(--surface-2)">
+  <div class="section-header centered">
+    <div class="section-eyebrow">Commission Tiers</div>
+    <h2 class="section-title serif">The more you sell, the more you earn</h2>
+    <p class="section-sub">Every affiliate starts at Standard and auto-upgrades as your sales grow.</p>
+  </div>
+  <div class="tiers-grid">
+    <div class="tier-card tier-standard">
+      <div class="tier-badge-label">🥈 Standard Partner</div>
+      <div class="tier-commission serif">20<span>%</span></div>
+      <p class="tier-desc">Your starting tier. Earn 20% on every paid order that comes through your affiliate link.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-features">
+        <div class="tier-feat">20% commission on every sale</div>
+        <div class="tier-feat">Percentage discount coupons (up to 20%)</div>
+        <div class="tier-feat">Unique affiliate link per product</div>
+        <div class="tier-feat">Full dashboard access</div>
+        <div class="tier-feat">Bank payout on request</div>
+      </div>
+      <div class="tier-upgrade"><div class="dot"></div>25 sales unlocks Growth Partner</div>
+    </div>
+    <div class="tier-card tier-growth">
+      <div class="tier-badge-label">🥇 Growth Partner</div>
+      <div class="tier-commission serif" style="color:var(--growth)">30<span>%</span></div>
+      <p class="tier-desc">Unlocked at 25 sales. Higher commission and the ability to issue fixed discount coupons.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-features">
+        <div class="tier-feat">30% commission on every sale</div>
+        <div class="tier-feat">Percentage coupons up to 30%</div>
+        <div class="tier-feat">Fixed discount coupons (max ₹498)</div>
+        <div class="tier-feat">Priority payout processing</div>
+        <div class="tier-feat">All Standard features</div>
+      </div>
+      <div class="tier-upgrade"><div class="dot" style="background:var(--growth)"></div>100 sales unlocks Elite Partner</div>
+    </div>
+    <div class="tier-card tier-elite" style="position:relative">
+      <div style="position:absolute;top:20px;right:20px;background:var(--elite-light);color:var(--elite);font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:100px;letter-spacing:.04em">BEST</div>
+      <div class="tier-badge-label">💎 Elite Partner</div>
+      <div class="tier-commission serif" style="color:var(--elite)">40<span>%</span></div>
+      <p class="tier-desc">The top tier. Unlocked at 100 sales. Maximum commissions, maximum perks, and exclusive rewards.</p>
+      <div class="tier-divider"></div>
+      <div class="tier-features">
+        <div class="tier-feat">40% commission on every sale</div>
+        <div class="tier-feat">Percentage coupons up to 40%</div>
+        <div class="tier-feat">Fixed discount coupons (max ₹498)</div>
+        <div class="tier-feat">Exclusive gifts & rewards program</div>
+        <div class="tier-feat">All Growth features</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section class="rewards-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Rewards</div>
+    <h2 class="section-title serif">100+ monthly sales?<br>Expect surprises in your inbox.</h2>
+    <p class="section-sub">Elite affiliates hitting 100+ monthly sales are enrolled in our exclusive rewards program.</p>
+  </div>
+  <div class="rewards-grid">
+    <div class="reward-card"><div class="reward-icon">✈️</div><div class="reward-content"><h3>International Trips</h3><p>Top-performing affiliates receive curated international travel experiences, fully sponsored by us.</p></div></div>
+    <div class="reward-card"><div class="reward-icon">📱</div><div class="reward-content"><h3>Electronics & Gadgets</h3><p>From smartphones to laptops — high-performing affiliates get the tools that fuel their hustle.</p></div></div>
+    <div class="reward-card"><div class="reward-icon">🎒</div><div class="reward-content"><h3>Premium Accessories</h3><p>Exclusive fashion, lifestyle, and work accessories handpicked for our top community members.</p></div></div>
+    <div class="reward-card"><div class="reward-icon">🏆</div><div class="reward-content"><h3>Monthly Recognition</h3><p>Get featured as CreatorStack's top affiliate of the month across our platforms and community.</p></div></div>
+  </div>
+  <div class="rewards-cta">
+    <h3 class="serif">Keep an eye on your inbox.<br>Rewards come <em>unexpectedly.</em></h3>
+    <button class="btn btn-accent btn-lg" id="rewardsCta">Start Earning Today →</button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header centered">
+    <div class="section-eyebrow">FAQ</div>
+    <h2 class="section-title serif">Questions, answered.</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How are commissions calculated?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Your commission = product price × your tier rate (20/30/40%). If you gave a coupon discount, that is deducted. Example: ₹500 product, Standard tier (20%), coupon gives 10% off → commission = (₹500 × 20%) − (₹500 × 10%) = ₹100 − ₹50 = ₹50.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">When do I get upgraded to Growth or Elite?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Upgrades are based on cumulative sales. Growth Partner (30%) unlocks at 25 total sales. Elite Partner (40%) unlocks at 100 total sales. Your dashboard always shows your current progress toward the next tier.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What's the difference between fixed and percentage discounts?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Percentage discounts reduce the product price by a % (e.g., 15% off). Fixed discounts reduce by a flat INR amount (e.g., ₹200 off). Fixed discount coupons are only available to Growth and Elite partners, with a maximum of ₹498.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How does my affiliate link work?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Your link format is: <code style="background:var(--surface-2);padding:2px 6px;border-radius:4px;font-size:.85em">creatorstack.breakfastclub.co.in/PRODUCT_ID?ref=YOUR_ID</code>. When a buyer clicks your link and makes a paid purchase, the sale is automatically attributed to your account.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I create multiple coupons?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Yes — create as many coupon codes as you want from your dashboard. Each can have different rates and validity settings. Your dashboard shows usage counts for each coupon so you can identify your best-performing codes.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I request a payout?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Go to Payouts in your dashboard and click "Request Payout". Minimum amount is ₹100. Processing takes 3–5 business days to your registered Indian bank account.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">When do coupons expire?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">When creating a coupon you choose: either a number-of-sales validity (e.g., first 50 uses) or a number-of-days validity (e.g., valid for 30 days). Once the limit is reached, the coupon becomes inactive automatically.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Who can join the affiliate program?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Anyone with an Indian bank account — students, freelancers, creators, self-employed individuals, or side-hustlers. Complete the onboarding form, verify your email via OTP, and you're live immediately as a Standard Partner.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How quickly are sales reflected in my dashboard?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Sales are tracked in real-time. The moment a buyer completes a paid order through your link or coupon, it appears in your dashboard and commission is added to your pending revenue balance.</div></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What rewards do I get with 100+ monthly sales?<span class="icon">+</span></button><div class="faq-a"><div class="faq-a-inner">Elite affiliates hitting 100+ monthly sales are enrolled in our exclusive rewards program — international trips, premium electronics, accessories, and monthly recognition. Gifts are dispatched unexpectedly, so just keep an eye on your inbox! 🎁</div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-header centered">
+    <div class="section-eyebrow">Get Started</div>
+    <h2 class="section-title serif">Your audience is worth more.<br>Start earning today.</h2>
+    <p class="section-sub" style="margin-top:16px">Join the CreatorStack affiliate program for free. No upfront costs, no minimums.</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:36px;flex-wrap:wrap">
+      <button class="btn btn-accent btn-lg" id="ctaJoin">Apply as Affiliate →</button>
+      <button class="btn btn-outline btn-lg" id="ctaLogin">Login to Dashboard</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Creator<span>Stack</span></div>
+  <div class="footer-links">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#tiers">Commission Tiers</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <div class="footer-copy">© 2025 CreatorStack · Breakfast Club</div>
+</footer>
+
+<!-- ══════════════════ ONBOARDING MODAL ══════════════════ -->
+<div class="modal-overlay" id="onboardModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title serif">Join as Affiliate</div>
+      <button class="modal-close" onclick="closeModal('onboardModal')">✕</button>
+    </div>
+    <div class="step-indicator" id="ob-indicators">
+      <div class="step-dot active" id="ob-dot-1"></div>
+      <div class="step-dot" id="ob-dot-2"></div>
+      <div class="step-dot" id="ob-dot-3"></div>
+      <div class="step-dot" id="ob-dot-4"></div>
+      <span class="step-lbl" id="ob-step-lbl">Step 1 of 4</span>
+    </div>
+    <div class="alert alert-error" id="ob-error"></div>
+    <div class="alert alert-info" id="ob-info"></div>
+
+    <!-- Step 1: Name + Email -->
+    <div class="form-step active" id="ob-step-1">
+      <div class="form-group">
+        <label class="form-label">Full Name <span>*</span></label>
+        <input type="text" id="ob-name" class="form-input" placeholder="Priya Sharma">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address <span>*</span></label>
+        <input type="email" id="ob-email" class="form-input" placeholder="priya@example.com">
+        <div class="form-hint">A 6-digit OTP will be sent to this email for verification.</div>
+      </div>
+      <button class="btn btn-primary btn-full" id="ob-s1-btn" onclick="obStep1()">Continue — Verify Email →</button>
+    </div>
+
+    <!-- Step 2: OTP -->
+    <div class="form-step" id="ob-step-2">
+      <div class="otp-info">OTP sent to <strong id="ob-email-display"></strong>.<br>Check your inbox (and spam). Valid for 10 minutes.</div>
+      <div class="otp-grid" id="ob-otp-grid">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,1,'ob-otp-grid')" onkeydown="otpBack(event,this,'ob-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,2,'ob-otp-grid')" onkeydown="otpBack(event,this,'ob-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,3,'ob-otp-grid')" onkeydown="otpBack(event,this,'ob-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,4,'ob-otp-grid')" onkeydown="otpBack(event,this,'ob-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,5,'ob-otp-grid')" onkeydown="otpBack(event,this,'ob-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,6,'ob-otp-grid')" onkeydown="otpBack(event,this,'ob-otp-grid')">
+      </div>
+      <button class="btn btn-primary btn-full" id="ob-verify-btn" onclick="obVerifyOtp()">Verify OTP →</button>
+      <div style="text-align:center;margin-top:16px"><button class="resend-btn" onclick="obResendOtp()">Resend OTP</button></div>
+    </div>
+
+    <!-- Step 3: Role + Phone -->
+    <div class="form-step" id="ob-step-3">
+      <div class="form-group">
+        <label class="form-label">What best describes you? <span>*</span></label>
+        <select id="ob-role" class="form-select">
+          <option value="">Select your role</option>
+          <option value="student">Student</option>
+          <option value="freelancer">Freelancer</option>
+          <option value="self employed">Self Employed</option>
+          <option value="social media creator">Social Media Creator</option>
+          <option value="side hustler">Side Hustler</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number <span>*</span></label>
+        <div class="phone-row">
+          <select id="ob-cc" class="form-select">
+            <option value="91">+91</option>
+            <option value="1">+1</option>
+            <option value="44">+44</option>
+            <option value="61">+61</option>
+            <option value="971">+971</option>
+            <option value="65">+65</option>
+          </select>
+          <input type="tel" id="ob-phone" class="form-input" placeholder="9876543210">
+        </div>
+        <div class="form-hint">10-digit number without country code.</div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="obStep3()">Continue →</button>
+    </div>
+
+    <!-- Step 4: Bank Details -->
+    <div class="form-step" id="ob-step-4">
+      <div style="background:var(--accent-light);border:1px solid rgba(200,136,46,.2);border-radius:10px;padding:14px;margin-bottom:20px;font-size:.82rem;color:var(--text-2)">
+        🔒 Bank details are stored securely and used only for payouts. Indian bank accounts only.
+      </div>
+      <div class="form-group">
+        <label class="form-label">Account Holder Name <span>*</span></label>
+        <input type="text" id="ob-bank-name" class="form-input" placeholder="As on your bank account">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Account Number <span>*</span></label>
+        <input type="text" id="ob-bank-account" class="form-input" placeholder="Enter account number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">IFSC Code <span>*</span></label>
+        <input type="text" id="ob-bank-ifsc" class="form-input" placeholder="e.g. SBIN0001234" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <button class="btn btn-accent btn-full" id="ob-submit-btn" onclick="obSubmit()">Complete Registration 🎉</button>
+    </div>
+
+    <!-- Step 5: Success -->
+    <div class="form-step" id="ob-step-5">
+      <div class="success-anim">
+        <div class="success-circle">🎉</div>
+        <div class="success-title serif">Welcome aboard!</div>
+        <p class="success-sub">Your affiliate account is live. You're starting as a <strong>Standard Partner</strong> with 20% commission. Hit 25 sales to unlock Growth Partner!</p>
+        <a href="dashboard.html" class="btn btn-accent btn-full btn-lg">Go to Your Dashboard →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ LOGIN MODAL ══════════════════ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title serif">Login to Dashboard</div>
+      <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    </div>
+    <div class="alert alert-error" id="login-error"></div>
+    <div class="alert alert-info" id="login-info"></div>
+
+    <div class="form-step active" id="login-step-1">
+      <div class="form-group">
+        <label class="form-label">Registered Email</label>
+        <input type="email" id="login-email" class="form-input" placeholder="your@email.com"
+          onkeydown="if(event.key==='Enter') loginSendOtp()">
+        <div class="form-hint">Enter the email you registered with as an affiliate.</div>
+      </div>
+      <button class="btn btn-primary btn-full" id="login-otp-btn" onclick="loginSendOtp()">Send Login OTP →</button>
+      <p style="text-align:center;margin-top:16px;font-size:.875rem;color:var(--text-2)">
+        Not an affiliate yet? <button style="background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;font-family:inherit" onclick="closeModal('loginModal');openModal('onboardModal')">Apply now →</button>
+      </p>
+    </div>
+
+    <div class="form-step" id="login-step-2">
+      <div class="otp-info">OTP sent to <strong id="login-email-display"></strong>.<br>Check your inbox. Valid for 10 minutes.</div>
+      <div class="otp-grid" id="login-otp-grid">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,1,'login-otp-grid')" onkeydown="otpBack(event,this,'login-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,2,'login-otp-grid')" onkeydown="otpBack(event,this,'login-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,3,'login-otp-grid')" onkeydown="otpBack(event,this,'login-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,4,'login-otp-grid')" onkeydown="otpBack(event,this,'login-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,5,'login-otp-grid')" onkeydown="otpBack(event,this,'login-otp-grid')">
+        <input type="text" inputmode="numeric" maxlength="1" class="otp-cell" oninput="otpNext(this,6,'login-otp-grid')" onkeydown="otpBack(event,this,'login-otp-grid')">
+      </div>
+      <button class="btn btn-primary btn-full" id="login-verify-btn" onclick="loginVerify()">Login →</button>
+      <div style="text-align:center;margin-top:16px"><button class="resend-btn" onclick="loginResend()">Resend OTP</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ IP BLOCKED MODAL ══════════════════ -->
+<div class="modal-overlay" id="ipBlockedModal">
+  <div class="modal">
+    <div class="ip-blocked-alert">
+      <h3>🔒 Access Restricted</h3>
+      <p>Your IP address has been temporarily blocked due to suspicious activity detected by our security system (unusual reCAPTCHA scores or excessive OTP requests).</p>
+      <p id="ip-block-time-remaining" style="font-weight:600;color:var(--error)">This block will be automatically lifted soon.</p>
+      <p style="font-size:.8rem;color:var(--text-3);margin-top:20px">If you believe this is a mistake, please contact our support team.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ SUPABASE CONFIG MODAL ══════════════════ -->
+<div class="modal-overlay" id="configModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title serif">🔐 Configure Supabase</div>
+      <button class="modal-close" onclick="closeModal('configModal')">✕</button>
+    </div>
+    <div class="alert alert-error" id="config-error"></div>
+    <div class="alert alert-success" id="config-success"></div>
+    
+    <p style="color:var(--text-2);font-size:.9rem;margin-bottom:20px;line-height:1.6">Enter your Supabase credentials to enable login and registration for your affiliate portal.</p>
+    
+    <div class="form-group">
+      <label class="form-label">Supabase Project URL <span>*</span></label>
+      <input type="url" id="config-url" class="form-input" placeholder="https://your-project.supabase.co">
+      <div class="form-hint">Found in Supabase Dashboard → Settings → API → Project URL</div>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label">Supabase Anon Key <span>*</span></label>
+      <textarea id="config-key" class="form-input" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." style="min-height:100px;font-size:.85rem;font-family:monospace;resize:vertical"></textarea>
+      <div class="form-hint">Found in Supabase Dashboard → Settings → API → anon (public) key</div>
+    </div>
+    
+    <button class="btn btn-primary btn-full" onclick="saveSupabaseConfig()">Save & Reload Portal</button>
+    
+    <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border);font-size:.85rem;color:var(--text-2)">
+      <p style="margin-bottom:12px;font-weight:600">📖 How to get your credentials:</p>
+      <ol style="margin-left:16px;line-height:1.8">
+        <li>Go to <a href="https://supabase.com" target="_blank" style="color:var(--accent);text-decoration:underline">Supabase.com</a> and login</li>
+        <li>Select or create a project</li>
+        <li>Go to <strong>Settings → API</strong></li>
+        <li>Copy your <strong>Project URL</strong> and <strong>anon (public) key</strong></li>
+        <li>Paste them above and click Save</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ RECAPTCHA V2 CHALLENGE MODAL ══════════════════ -->
+<div class="modal-overlay" id="recaptchaV2Modal">
+  <div class="modal">
+    <div class="recaptcha-challenge">
+      <h3>⚠️ Security Verification Required</h3>
+      <p>Please complete the security challenge to proceed. This helps us protect your account from unauthorized access.</p>
+      <div id="recaptcha-v2-container"></div>
+      <div class="recaptcha-actions">
+        <button class="btn btn-primary" id="recaptcha-v2-submit" onclick="handleRecaptchaV2Submit()" disabled>Proceed</button>
+        <button class="btn btn-outline" onclick="closeRecaptchaV2Modal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+//  SUPABASE INIT — reads from localStorage / cookies
+//  All DB calls go directly to Supabase (no backend API needed)
+// ════════════════════════════════════════════════════════════
+function getCookie(name) {
+  const m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+  return m ? decodeURIComponent(m[2]) : null;
+}
+function setCookie(name, value, days = 7) {
+  const exp = new Date(Date.now() + days * 864e5).toUTCString();
+  document.cookie = `${name}=${encodeURIComponent(value)};expires=${exp};path=/;SameSite=Lax`;
+}
+
+// Netlify injects environment variables here during build. If not injected (local dev),
+// falls back to localStorage/cookies
+const SUPA_URL = '##SUPABASE_URL##'.startsWith('##')
+  ? (getCookie('SUPABASE_URL') || localStorage.getItem('SUPABASE_URL') || '')
+  : '##SUPABASE_URL##';
+
+const SUPA_KEY = '##SUPABASE_ANON_KEY##'.startsWith('##')
+  ? (getCookie('SUPABASE_ANON_KEY') || localStorage.getItem('SUPABASE_ANON_KEY') || '')
+  : '##SUPABASE_ANON_KEY##';
+
+let sb = null;
+let supabaseReady = false;
+
+if (SUPA_URL && SUPA_KEY) {
+  try {
+    sb = supabase.createClient(SUPA_URL, SUPA_KEY);
+    supabaseReady = true;
+  } catch (e) {
+    console.error('Failed to init Supabase:', e);
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  RECAPTCHA & SECURITY CONSTANTS
+// ════════════════════════════════════════════════════════════
+const RECAPTCHA_SITE_KEY = '6LfZ1QMtAAAAAGcXvw2EGOu12ILi2UUADQLHx-jg';
+const MAX_OTP_PER_DAY = 10;
+const IP_BLOCK_DURATION_MS = 3600000; // 1 hour
+const SUSPICIOUS_RECAPTCHA_THRESHOLD = 0.5; // Below this score = suspicious
+let recaptchaV2Response = null;
+
+// Load reCAPTCHA dynamically with the injected site key
+function loadRecaptchaScript() {
+  if (!RECAPTCHA_SITE_KEY) {
+    console.warn('⚠️  reCAPTCHA site key not configured. Skipping reCAPTCHA.');
+    return; // reCAPTCHA not configured, but don't block page
+  }
+  
+  // Check if already loaded
+  if (window.grecaptcha) return;
+  
+  const script = document.createElement('script');
+  script.src = `https://www.google.com/recaptcha/api.js?render=${RECAPTCHA_SITE_KEY}`;
+  script.async = true;
+  script.defer = true;
+  script.onerror = () => console.error('Failed to load reCAPTCHA script');
+  document.head.appendChild(script);
+}
+
+// Load reCAPTCHA immediately
+loadRecaptchaScript();
+let userIpAddress = null;
+let userIpCountry = null;
+let sessionMetadata = {};
+
+// ════════════════════════════════════════════════════════════
+//  SESSION METADATA INITIALIZATION
+// ════════════════════════════════════════════════════════════
+function initializeSessionMetadata() {
+  sessionMetadata = {
+    sessionId: generateSessionId(),
+    sessionStart: new Date().toISOString(),
+    browserInfo: collectBrowserInfo(),
+    deviceFingerprint: generateDeviceFingerprint(),
+    requestCount: 0,
+    failedAttempts: 0,
+    suspiciousIndicators: [],
+    recaptchaScores: [],
+    otpRequests: []
+  };
+}
+
+function generateSessionId() {
+  return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+function collectBrowserInfo() {
+  return {
+    userAgent: navigator.userAgent,
+    language: navigator.language,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    screenResolution: `${screen.width}x${screen.height}`,
+    colorDepth: screen.colorDepth,
+    pixelDepth: screen.pixelDepth,
+    platform: navigator.platform,
+    hardwareConcurrency: navigator.hardwareConcurrency,
+    deviceMemory: navigator.deviceMemory,
+    plugins: navigator.plugins.length,
+    cookiesEnabled: navigator.cookieEnabled,
+    onLine: navigator.onLine,
+    doNotTrack: navigator.doNotTrack,
+    timestamp: new Date().toISOString()
+  };
+}
+
+function generateDeviceFingerprint() {
+  const browserInfo = sessionMetadata.browserInfo;
+  const fingerprintData = [
+    browserInfo.userAgent,
+    browserInfo.language,
+    browserInfo.timezone,
+    browserInfo.screenResolution,
+    browserInfo.platform,
+    browserInfo.hardwareConcurrency
+  ].join('|');
+  
+  // Simple hash function
+  let hash = 0;
+  for (let i = 0; i < fingerprintData.length; i++) {
+    const char = fingerprintData.charCodeAt(i);
+    hash = ((hash << 5) - hash) + char;
+    hash = hash & hash; // Convert to 32bit integer
+  }
+  return Math.abs(hash).toString(16);
+}
+
+// ════════════════════════════════════════════════════════════
+//  RISK ASSESSMENT
+// ════════════════════════════════════════════════════════════
+function assessUserRisk(recaptchaScore, otpCount) {
+  let riskScore = 0;
+  let indicators = [];
+
+  // reCAPTCHA score assessment
+  if (recaptchaScore !== null) {
+    if (recaptchaScore < 0.3) {
+      riskScore += 40;
+      indicators.push('very_low_recaptcha_score');
+    } else if (recaptchaScore < 0.5) {
+      riskScore += 25;
+      indicators.push('low_recaptcha_score');
+    } else if (recaptchaScore < 0.7) {
+      riskScore += 10;
+      indicators.push('moderate_recaptcha_score');
+    }
+  }
+
+  // OTP request count assessment
+  if (otpCount >= 8) {
+    riskScore += 20;
+    indicators.push('high_otp_request_count');
+  } else if (otpCount >= 5) {
+    riskScore += 10;
+    indicators.push('moderate_otp_request_count');
+  }
+
+  // Session behavior assessment
+  if (sessionMetadata.failedAttempts >= 3) {
+    riskScore += 15;
+    indicators.push('multiple_failed_attempts');
+  }
+
+  // Suspicious browser indicators
+  if (!sessionMetadata.browserInfo.cookiesEnabled) {
+    riskScore += 10;
+    indicators.push('cookies_disabled');
+  }
+
+  if (sessionMetadata.browserInfo.doNotTrack === '1') {
+    riskScore += 5;
+    indicators.push('do_not_track_enabled');
+  }
+
+  // Determine risk level
+  let riskLevel = 'low';
+  if (riskScore >= 50) {
+    riskLevel = 'critical';
+  } else if (riskScore >= 35) {
+    riskLevel = 'high';
+  } else if (riskScore >= 20) {
+    riskLevel = 'medium';
+  }
+
+  return {
+    riskScore,
+    riskLevel,
+    indicators,
+    timestamp: new Date().toISOString()
+  };
+}
+
+// ════════════════════════════════════════════════════════════
+//  METADATA MANAGEMENT
+// ════════════════════════════════════════════════════════════
+function createBlockMetadata(recaptchaScore, otpCount, riskAssessment, blockReason) {
+  return {
+    blockedAt: new Date().toISOString(),
+    blockReason,
+    blockType: identifyBlockType(blockReason),
+    recaptchaScore: recaptchaScore || null,
+    otpRequestCount: otpCount || 0,
+    riskAssessment: riskAssessment || null,
+    browserFingerprint: sessionMetadata.deviceFingerprint,
+    sessionId: sessionMetadata.sessionId,
+    browserInfo: {
+      userAgent: sessionMetadata.browserInfo.userAgent,
+      timezone: sessionMetadata.browserInfo.timezone,
+      language: sessionMetadata.browserInfo.language,
+      screenResolution: sessionMetadata.browserInfo.screenResolution
+    },
+    suspiciousIndicators: sessionMetadata.suspiciousIndicators,
+    attemptHistory: {
+      totalAttempts: sessionMetadata.requestCount,
+      failedAttempts: sessionMetadata.failedAttempts,
+      otpRequests: sessionMetadata.otpRequests.length
+    },
+    geo: {
+      country: userIpCountry || 'unknown',
+      timestamp: new Date().toISOString()
+    }
+  };
+}
+
+function identifyBlockType(blockReason) {
+  if (blockReason.includes('reCAPTCHA')) return 'suspicious_bot';
+  if (blockReason.includes('OTP abuse')) return 'rate_limit_exceeded';
+  return 'security_violation';
+}
+
+// ════════════════════════════════════════════════════════════
+//  ENHANCED IP BLOCKING WITH METADATA
+// ════════════════════════════════════════════════════════════
+async function blockIpWithMetadata(ip, reason, riskAssessment, recaptchaScore, otpCount, durationMs = IP_BLOCK_DURATION_MS) {
+  if (!ip) return;
+  
+  try {
+    const metadata = createBlockMetadata(recaptchaScore, otpCount, riskAssessment, reason);
+    const blockedTill = new Date(Date.now() + durationMs).toISOString();
+
+    const { error } = await sb
+      .from('ip_address')
+      .insert([{
+        blocked_ip: ip,
+        blocked_till: blockedTill,
+        block_reason: reason,
+        meta_data: metadata
+      }]);
+
+    if (error) {
+      console.error('blockIpWithMetadata insert error:', error);
+    } else {
+      console.log('IP blocked with metadata:', ip, metadata);
+    }
+  } catch (err) {
+    console.error('blockIpWithMetadata error:', err);
+  }
+}
+
+// Legacy function for compatibility
+async function blockIp(ip, reason = 'Suspicious reCAPTCHA score / OTP abuse', durationMs = IP_BLOCK_DURATION_MS) {
+  const riskAssessment = assessUserRisk(null, 0);
+  await blockIpWithMetadata(ip, reason, riskAssessment, null, 0, durationMs);
+}
+
+// ════════════════════════════════════════════════════════════
+//  GET USER IP ADDRESS
+// ════════════════════════════════════════════════════════════
+async function getUserIpAddress() {
+  if (userIpAddress) return userIpAddress;
+  try {
+    const response = await fetch('https://api.ipify.org?format=json');
+    const data = await response.json();
+    userIpAddress = data.ip;
+    console.log('User IP:', userIpAddress);
+    return userIpAddress;
+  } catch (err) {
+    console.error('Failed to get IP:', err);
+    return null;
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  RECAPTCHA V3 VERIFICATION
+// ════════════════════════════════════════════════════════════
+async function verifyRecaptchaV3(action = 'submit') {
+  return new Promise((resolve) => {
+    if (!window.grecaptcha) {
+      console.error('reCAPTCHA not loaded');
+      resolve(null);
+      return;
+    }
+    window.grecaptcha.ready(() => {
+      window.grecaptcha.execute(RECAPTCHA_SITE_KEY, { action }).then(token => {
+        resolve(token);
+      }).catch(err => {
+        console.error('reCAPTCHA execution failed:', err);
+        resolve(null);
+      });
+    });
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+//  RECAPTCHA V2 RENDER & VERIFICATION
+// ════════════════════════════════════════════════════════════
+function renderRecaptchaV2() {
+  recaptchaV2Response = null;
+  if (window.grecaptcha && document.getElementById('recaptcha-v2-container')) {
+    window.grecaptcha.render('recaptcha-v2-container', {
+      sitekey: RECAPTCHA_SITE_KEY,
+      theme: 'light',
+      callback: 'onRecaptchaV2Success'
+    });
+    const submitBtn = document.getElementById('recaptcha-v2-submit');
+    if (submitBtn) submitBtn.disabled = true;
+  }
+}
+
+function onRecaptchaV2Success(response) {
+  recaptchaV2Response = response;
+  const submitBtn = document.getElementById('recaptcha-v2-submit');
+  if (submitBtn) submitBtn.disabled = false;
+}
+
+function handleRecaptchaV2Submit() {
+  if (!recaptchaV2Response) {
+    alert('Please complete the reCAPTCHA challenge.');
+    return;
+  }
+  // Re-enable the next operation with the v2 token
+  const originalAction = window.recaptchaV2PendingAction;
+  closeRecaptchaV2Modal();
+  if (originalAction === 'onboarding') {
+    obStep1();
+  } else if (originalAction === 'login') {
+    loginSendOtp();
+  }
+}
+
+function closeRecaptchaV2Modal() {
+  document.getElementById('recaptchaV2Modal').classList.remove('active');
+  document.body.style.overflow = '';
+  recaptchaV2Response = null;
+}
+
+// ════════════════════════════════════════════════════════════
+//  IP BLOCKING & RATE LIMITING
+// ════════════════════════════════════════════════════════════
+
+/** Check if IP is currently blocked */
+async function isIpBlocked(ip) {
+  if (!ip) return false;
+  try {
+    const { data, error } = await sb
+      .from('ip_address')
+      .select('*')
+      .eq('blocked_ip', ip)
+      .maybeSingle();
+    
+    if (error) {
+      console.error('isIpBlocked query error:', error);
+      return false;
+    }
+    
+    if (!data) return false;
+    
+    // Check if block has expired
+    if (data.blocked_till && new Date(data.blocked_till) < new Date()) {
+      // Unblock automatically
+      await sb.from('ip_address').delete().eq('id', data.id);
+      return false;
+    }
+    
+    return !!data;
+  } catch (err) {
+    console.error('isIpBlocked error:', err);
+    return false;
+  }
+}
+
+/** Get block info for display */
+async function getIpBlockInfo(ip) {
+  if (!ip) return null;
+  try {
+    const { data, error } = await sb
+      .from('ip_address')
+      .select('*')
+      .eq('blocked_ip', ip)
+      .maybeSingle();
+    
+    if (error || !data) return null;
+    if (data.blocked_till && new Date(data.blocked_till) < new Date()) {
+      await sb.from('ip_address').delete().eq('id', data.id);
+      return null;
+    }
+    return data;
+  } catch (err) {
+    console.error('getIpBlockInfo error:', err);
+    return null;
+  }
+}
+
+/** Block an IP address */
+async function blockIp(ip, reason = 'Suspicious reCAPTCHA score / OTP abuse', durationMs = IP_BLOCK_DURATION_MS) {
+  if (!ip) return;
+  try {
+    const blockedTill = new Date(Date.now() + durationMs).toISOString();
+    const { error } = await sb
+      .from('ip_address')
+      .insert([{
+        blocked_ip: ip,
+        blocked_till: blockedTill,
+        block_reason: reason
+      }]);
+    
+    if (error) console.error('blockIp insert error:', error);
+  } catch (err) {
+    console.error('blockIp error:', err);
+  }
+}
+
+/** Count OTP requests from IP in last 24 hours */
+async function countOtpRequestsFromIp(ip) {
+  if (!ip) return 0;
+  try {
+    const twentyFourHoursAgo = new Date(Date.now() - 86400000).toISOString();
+    const { data, error } = await sb
+      .from('affiliate_email_otp')
+      .select('id')
+      .eq('ip_address', ip)
+      .gte('created_at', twentyFourHoursAgo);
+    
+    if (error) {
+      console.error('countOtpRequestsFromIp error:', error);
+      return 0;
+    }
+    return data?.length || 0;
+  } catch (err) {
+    console.error('countOtpRequestsFromIp error:', err);
+    return 0;
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  VERIFY RECAPTCHA SCORE WITH BACKEND
+// ════════════════════════════════════════════════════════════
+async function verifyRecaptchaScoreWithBackend(token, action = 'submit') {
+  try {
+    // Call your backend API endpoint to verify the token
+    const response = await fetch(window.location.origin + '/api/verify-recaptcha', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, action })
+    });
+
+    if (!response.ok) {
+      console.error('Backend verification failed:', response.statusText);
+      return null;
+    }
+
+    const data = await response.json();
+    return data; // Should contain { success, score, action }
+  } catch (err) {
+    console.error('verifyRecaptchaScoreWithBackend error:', err);
+    // If backend is unavailable, we'll proceed but track the issue
+    return null;
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  SECURITY CHECK BEFORE OTP CREATION
+// ════════════════════════════════════════════════════════════
+async function performSecurityCheckBeforeOtp(action = 'signup') {
+  // Increment request count
+  sessionMetadata.requestCount++;
+
+  // Get user IP
+  const ip = await getUserIpAddress();
+  
+  // Check if IP is blocked
+  if (ip && await isIpBlocked(ip)) {
+    const blockInfo = await getIpBlockInfo(ip);
+    showIpBlockedModal(blockInfo);
+    return false;
+  }
+
+  // Check OTP rate limit (max 10 per day)
+  const otpCount = ip ? await countOtpRequestsFromIp(ip) : 0;
+  if (otpCount >= MAX_OTP_PER_DAY) {
+    const riskAssessment = assessUserRisk(null, otpCount);
+    showAlert('ob-error', `❌ You've reached the maximum OTP requests for today (${MAX_OTP_PER_DAY}). Please try again tomorrow.`);
+    // Block this IP with metadata
+    await blockIpWithMetadata(ip, 'OTP abuse - exceeded 10 requests per day', riskAssessment, null, otpCount);
+    showIpBlockedModal(await getIpBlockInfo(ip));
+    return false;
+  }
+
+  // Verify reCAPTCHA v3
+  const recaptchaToken = await verifyRecaptchaV3(action);
+  if (!recaptchaToken) {
+    sessionMetadata.failedAttempts++;
+    showAlert('ob-error', '❌ Security verification failed. Please try again.');
+    return false;
+  }
+
+  // Verify with backend (optional - depends on your API setup)
+  const scoreData = await verifyRecaptchaScoreWithBackend(recaptchaToken, action);
+  
+  // Check reCAPTCHA score
+  if (scoreData && scoreData.score !== undefined) {
+    const score = scoreData.score;
+    sessionMetadata.recaptchaScores.push(score);
+    console.log(`reCAPTCHA score for ${action}:`, score);
+    
+    const riskAssessment = assessUserRisk(score, otpCount);
+    sessionMetadata.suspiciousIndicators = riskAssessment.indicators;
+
+    if (score < SUSPICIOUS_RECAPTCHA_THRESHOLD) {
+      // Suspicious score - require reCAPTCHA v2
+      console.warn('Suspicious reCAPTCHA score detected:', score, 'Risk:', riskAssessment.riskLevel);
+      
+      // Block the IP with comprehensive metadata
+      if (ip) {
+        await blockIpWithMetadata(ip, `Suspicious reCAPTCHA score (${score.toFixed(2)}) detected - Risk: ${riskAssessment.riskLevel}`, riskAssessment, score, otpCount);
+      }
+      
+      // Show reCAPTCHA v2 challenge
+      showRecaptchaV2Modal(action);
+      return false;
+    }
+
+    // Log score for later analysis if moderate risk
+    if (riskAssessment.riskLevel === 'medium' || riskAssessment.riskLevel === 'high') {
+      console.warn('Moderate/High risk detected:', riskAssessment.riskLevel, 'Score:', score);
+    }
+  }
+
+  return true;
+}
+
+// Show IP blocked modal
+function showIpBlockedModal(blockInfo) {
+  const modal = document.getElementById('ipBlockedModal');
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    
+    if (blockInfo && blockInfo.blocked_till) {
+      const remainingMs = new Date(blockInfo.blocked_till) - new Date();
+      const remainingMinutes = Math.ceil(remainingMs / 60000);
+      const timeEl = document.getElementById('ip-block-time-remaining');
+      if (timeEl) {
+        if (remainingMinutes > 0) {
+          timeEl.textContent = `Access will be restored in approximately ${remainingMinutes} minute${remainingMinutes !== 1 ? 's' : ''}.`;
+        } else {
+          timeEl.textContent = 'This block will be automatically lifted soon.';
+        }
+      }
+    }
+  }
+}
+
+// Show reCAPTCHA v2 modal
+function showRecaptchaV2Modal(action) {
+  window.recaptchaV2PendingAction = action;
+  const modal = document.getElementById('recaptchaV2Modal');
+  if (modal) {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => renderRecaptchaV2(), 100);
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  SUPABASE CONFIGURATION
+// ════════════════════════════════════════════════════════════
+function saveSupabaseConfig() {
+  const url = document.getElementById('config-url').value.trim();
+  const key = document.getElementById('config-key').value.trim();
+  
+  if (!url || !key) {
+    showAlert('config-error', '❌ Please fill in both fields');
+    return;
+  }
+  
+  if (!url.includes('supabase')) {
+    showAlert('config-error', '❌ Please enter a valid Supabase URL');
+    return;
+  }
+  
+  if (key.length < 50) {
+    showAlert('config-error', '❌ API key seems too short. Please verify it');
+    return;
+  }
+  
+  // Save to localStorage
+  localStorage.setItem('SUPABASE_URL', url);
+  localStorage.setItem('SUPABASE_ANON_KEY', key);
+  
+  showAlert('config-success', '✓ Credentials saved! Reloading page...', 'success');
+  
+  // Reload page after 1.5 seconds
+  setTimeout(() => {
+    window.location.reload();
+  }, 1500);
+}
+
+// ════════════════════════════════════════════════════════════
+//  MODAL HELPERS
+// ════════════════════════════════════════════════════════════
+function openModal(id) {
+  // Allow opening config modal even if Supabase isn't ready
+  if (id === 'configModal') {
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+    return;
+  }
+  
+  if (!supabaseReady) {
+    document.getElementById('noConfigBanner').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  document.getElementById(id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(o =>
+  o.addEventListener('click', e => { 
+    if (e.target === o) {
+      if (o.id === 'ipBlockedModal') {
+        // Don't close IP blocked modal on overlay click
+        return;
+      }
+      if (o.id === 'recaptchaV2Modal') {
+        closeRecaptchaV2Modal();
+      } else {
+        closeModal(o.id);
+      }
+    }
+  })
+);
+
+// ════════════════════════════════════════════════════════════
+//  FAQ
+// ════════════════════════════════════════════════════════════
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ════════════════════════════════════════════════════════════
+//  OTP INPUT HELPERS
+// ════════════════════════════════════════════════════════════
+function otpNext(el, idx, gridId) {
+  el.value = el.value.replace(/\D/g, '');
+  const cells = document.getElementById(gridId).querySelectorAll('.otp-cell');
+  if (el.value && idx < 6) cells[idx].focus();
+}
+function otpBack(e, el, gridId) {
+  if (e.key === 'Backspace' && !el.value) {
+    const cells = document.getElementById(gridId).querySelectorAll('.otp-cell');
+    const idx = Array.from(cells).indexOf(el);
+    if (idx > 0) cells[idx - 1].focus();
+  }
+}
+function getOtp(gridId) {
+  return Array.from(document.getElementById(gridId).querySelectorAll('.otp-cell'))
+    .map(c => c.value).join('');
+}
+function clearOtp(gridId) {
+  document.getElementById(gridId).querySelectorAll('.otp-cell').forEach(c => c.value = '');
+}
+
+// ════════════════════════════════════════════════════════════
+//  ALERT HELPERS
+// ════════════════════════════════════════════════════════════
+function showAlert(id, msg, type = 'error') {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = msg;
+  el.className = `alert alert-${type} show`;
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function hideAlert(id) {
+  const el = document.getElementById(id);
+  if (el) { el.className = 'alert'; el.textContent = ''; }
+}
+
+// ════════════════════════════════════════════════════════════
+//  SUPABASE HELPERS — direct DB calls
+// ════════════════════════════════════════════════════════════
+
+/** Insert OTP record and return its id */
+async function dbCreateOtp(affiliate_email, affiliate_name) {
+  // Get user IP and store it
+  const ip = await getUserIpAddress();
+  const ipNumeric = ip ? parseInt(ip.split('.').map((x, i) => {
+    const n = parseInt(x);
+    return n * Math.pow(256, 3 - i);
+  }).reduce((a, b) => a + b, 0)) : null;
+
+  const { data, error } = await sb
+    .from('affiliate_email_otp')
+    .insert([{
+      affiliate_email: affiliate_email.toLowerCase().trim(),
+      affiliate_name: affiliate_name || '',
+      is_used: false,
+      email_sent: true,
+      ip_address: ipNumeric,
+      is_ip_blocked: false
+      // otp_code and expires_at auto-generated by DB defaults
+    }])
+    .select('id, otp_code, expires_at')
+    .limit(1);
+  if (error) throw new Error(error.message);
+  const result = data?.[0];
+  if (!result) throw new Error('Failed to create OTP record');
+  return result;
+}
+
+/** Verify OTP — checks code, expiry, not-used */
+async function dbVerifyOtp(otpId, otpCode) {
+  const { data, error } = await sb
+    .from('affiliate_email_otp')
+    .select('*')
+    .eq('id', otpId)
+    .eq('is_used', false)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error('Invalid or already used OTP. Please request a new one.');
+  if (new Date(data.expires_at) < new Date()) throw new Error('OTP has expired. Please request a new one.');
+  if (data.otp_code !== otpCode) throw new Error('Incorrect OTP code. Please try again.');
+
+  // Mark as used
+  const { error: updErr } = await sb
+    .from('affiliate_email_otp')
+    .update({ is_used: true })
+    .eq('id', otpId);
+  if (updErr) throw new Error(updErr.message);
+}
+
+/** Check if email already registered */
+async function dbCheckEmail(email) {
+  const { data, error } = await sb
+    .from('affiliate_email_otp') // use OTP table which is publicly insertable
+    .select('id')
+    .limit(1);
+  // We can't query affiliates directly via anon key with RLS
+  // Instead query affiliate_email_otp — but we need to check affiliates.
+  // Use the pattern: try to select from affiliates — if RLS blocks it, we handle gracefully.
+  // Actually with anon key + RLS, we may not be able to read affiliates.
+  // Solution: attempt the insert and handle the unique constraint error.
+  return null; // Will rely on insert conflict error
+}
+
+/** Register new affiliate directly via Supabase */
+async function dbRegisterAffiliate(payload) {
+  const { data, error } = await sb
+    .from('affiliates')
+    .insert([payload])
+    .select()
+    .maybeSingle();
+  if (error) {
+    // Handle duplicate email
+    if (error.code === '23505' || error.message?.includes('unique') || error.message?.includes('duplicate')) {
+      throw new Error('This email is already registered. Please login instead.');
+    }
+    throw new Error(error.message);
+  }
+  if (!data) throw new Error('Failed to create affiliate record');
+  return data;
+}
+
+/** Fetch affiliate by email (for login) */
+async function dbGetAffiliateByEmail(email) {
+  const { data, error } = await sb
+    .from('affiliates')
+    .select('*')
+    .eq('affiliate_email', email.toLowerCase().trim())
+    .eq('is_email_verified', true)
+    .limit(1);
+  if (error) throw new Error(error.message);
+  return data?.[0] || null; // Returns first result or null if not found
+}
+
+/** Fetch fresh affiliate by id */
+async function dbGetAffiliateById(id) {
+  const { data, error } = await sb
+    .from('affiliates')
+    .select('*')
+    .eq('id', id)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error('Affiliate record not found');
+  return data;
+}
+
+// ════════════════════════════════════════════════════════════
+//  ONBOARDING STATE
+// ════════════════════════════════════════════════════════════
+let obData = {};
+let obOtpId = null;
+
+function obShowStep(n) {
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById(`ob-step-${i}`).classList.toggle('active', i === n);
+    const dot = document.getElementById(`ob-dot-${i}`);
+    if (dot) {
+      dot.classList.remove('active', 'done');
+      if (i < n) dot.classList.add('done');
+      else if (i === n) dot.classList.add('active');
+    }
+  }
+  const lbl = document.getElementById('ob-step-lbl');
+  if (n < 5 && lbl) lbl.textContent = `Step ${n} of 4`;
+  if (n === 5) document.getElementById('ob-indicators').style.display = 'none';
+}
+
+// STEP 1 — name + email → create OTP
+async function obStep1() {
+  hideAlert('ob-error'); hideAlert('ob-info');
+  const name  = document.getElementById('ob-name').value.trim();
+  const email = document.getElementById('ob-email').value.trim().toLowerCase();
+
+  if (!name || name.length < 2) {
+    showAlert('ob-error', '❌ Please enter your full name (at least 2 characters).');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAlert('ob-error', '❌ Please enter a valid email address.');
+    return;
+  }
+
+  const btn = document.getElementById('ob-s1-btn');
+  btn.disabled = true; btn.textContent = 'Verifying security…';
+
+  try {
+    // Perform security checks
+    const securityPassed = await performSecurityCheckBeforeOtp('signup');
+    if (!securityPassed) {
+      btn.disabled = false; btn.textContent = 'Continue — Verify Email →';
+      return;
+    }
+
+    const otpData = await dbCreateOtp(email, name);
+    obOtpId = otpData.id;
+    obData  = { name, email };
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'initial',
+      email,
+      success: true
+    });
+    document.getElementById('ob-email-display').textContent = email;
+    obShowStep(2);
+    showAlert('ob-info', `✓ OTP created for ${email}. Check your inbox (valid 10 min).`, 'info');
+  } catch (err) {
+    console.error('obStep1 error:', err);
+    sessionMetadata.failedAttempts++;
+    showAlert('ob-error', `❌ ${err.message || 'Failed to create OTP. Check your Supabase config.'}`);
+  }
+  btn.disabled = false; btn.textContent = 'Continue — Verify Email →';
+}
+
+// STEP 2 — verify OTP
+async function obVerifyOtp() {
+  hideAlert('ob-error'); hideAlert('ob-info');
+  const code = getOtp('ob-otp-grid');
+  if (code.length < 6) {
+    showAlert('ob-error', '❌ Please enter the complete 6-digit OTP.');
+    return;
+  }
+
+  const btn = document.getElementById('ob-verify-btn');
+  btn.disabled = true; btn.textContent = 'Verifying…';
+
+  try {
+    await dbVerifyOtp(obOtpId, code);
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'verification',
+      success: true
+    });
+    obShowStep(3);
+    showAlert('ob-info', '✓ Email verified! Continue with your details.', 'info');
+  } catch (err) {
+    console.error('obVerifyOtp error:', err);
+    sessionMetadata.failedAttempts++;
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'verification',
+      success: false,
+      error: err.message
+    });
+    showAlert('ob-error', `❌ ${err.message}`);
+  }
+  btn.disabled = false; btn.textContent = 'Verify OTP →';
+}
+
+async function obResendOtp() {
+  hideAlert('ob-error'); hideAlert('ob-info');
+  try {
+    // Check security before resending
+    const ip = await getUserIpAddress();
+    if (ip && await isIpBlocked(ip)) {
+      const blockInfo = await getIpBlockInfo(ip);
+      showIpBlockedModal(blockInfo);
+      return;
+    }
+
+    const otpCount = await countOtpRequestsFromIp(ip);
+    if (otpCount >= MAX_OTP_PER_DAY) {
+      const riskAssessment = assessUserRisk(null, otpCount);
+      sessionMetadata.failedAttempts++;
+      showAlert('ob-error', `❌ You've reached the maximum OTP requests for today (${MAX_OTP_PER_DAY}). Please try again tomorrow.`);
+      if (ip) await blockIpWithMetadata(ip, 'OTP abuse - exceeded 10 requests per day', riskAssessment, null, otpCount);
+      showIpBlockedModal(await getIpBlockInfo(ip));
+      return;
+    }
+
+    const otpData = await dbCreateOtp(obData.email, obData.name);
+    obOtpId = otpData.id;
+    clearOtp('ob-otp-grid');
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'resend',
+      success: true
+    });
+    showAlert('ob-info', '✓ New OTP created. Check your inbox.', 'info');
+  } catch (err) {
+    sessionMetadata.failedAttempts++;
+    showAlert('ob-error', `❌ Failed to resend: ${err.message}`);
+  }
+}
+
+// STEP 3 — role + phone validation
+function obStep3() {
+  hideAlert('ob-error');
+  const role  = document.getElementById('ob-role').value;
+  const phone = document.getElementById('ob-phone').value.trim();
+  const cc    = document.getElementById('ob-cc').value;
+
+  if (!role) { showAlert('ob-error', '❌ Please select your role.'); return; }
+  if (!phone || !/^\d{8,15}$/.test(phone)) {
+    showAlert('ob-error', '❌ Please enter a valid phone number (8–15 digits, no spaces or dashes).');
+    return;
+  }
+  obData.role  = role;
+  obData.phone = `${cc}${phone}`;
+  obShowStep(4);
+}
+
+// STEP 4 — bank details → register
+async function obSubmit() {
+  hideAlert('ob-error');
+  const bankName = document.getElementById('ob-bank-name').value.trim();
+  const bankAcc  = document.getElementById('ob-bank-account').value.trim();
+  const bankIFSC = document.getElementById('ob-bank-ifsc').value.trim().toUpperCase();
+
+  if (!bankName) { showAlert('ob-error', '❌ Please enter the account holder name.'); return; }
+  if (!bankAcc || !/^\d{9,18}$/.test(bankAcc)) {
+    showAlert('ob-error', '❌ Account number must be 9–18 digits only.');
+    return;
+  }
+  if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(bankIFSC)) {
+    showAlert('ob-error', '❌ Invalid IFSC format. Example: SBIN0001234 (4 letters + 0 + 6 chars).');
+    return;
+  }
+
+  const btn = document.getElementById('ob-submit-btn');
+  btn.disabled = true; btn.textContent = 'Creating your account…';
+
+  try {
+    const payload = {
+      name:                 obData.name,
+      affiliate_email:      obData.email,
+      is_email_verified:    true,
+      affiliate_phone:      Number(obData.phone) || null,
+      affiliate_commission: 'standard_partner_20%',
+      affiliate_sales:      0,
+      affiliate_revenue_inr: 0,
+      best_role:            obData.role,
+      bankaccount_name:     bankName,
+      bankaccount_number:   Number(bankAcc) || null,
+      bankaccount_ifsc:     bankIFSC,
+    };
+
+    const affiliate = await dbRegisterAffiliate(payload);
+    if (!affiliate?.id) throw new Error('Account creation failed — no ID returned.');
+
+    storeAffiliate(affiliate);
+    obShowStep(5);
+  } catch (err) {
+    console.error('obSubmit error:', err);
+    showAlert('ob-error', `❌ Registration failed: ${err.message}`);
+  }
+  btn.disabled = false; btn.textContent = 'Complete Registration 🎉';
+}
+
+// ════════════════════════════════════════════════════════════
+//  LOGIN
+// ════════════════════════════════════════════════════════════
+let loginOtpId   = null;
+let loginAffData = null;
+
+async function loginSendOtp() {
+  hideAlert('login-error'); hideAlert('login-info');
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAlert('login-error', '❌ Please enter a valid email address.');
+    return;
+  }
+
+  const btn = document.getElementById('login-otp-btn');
+  btn.disabled = true; btn.textContent = 'Verifying security…';
+
+  try {
+    // Perform security checks
+    const securityPassed = await performSecurityCheckBeforeOtp('login');
+    if (!securityPassed) {
+      btn.disabled = false; btn.textContent = 'Send Login OTP →';
+      return;
+    }
+
+    // Lookup affiliate by email
+    const affiliate = await dbGetAffiliateByEmail(email);
+
+    if (!affiliate) {
+      showAlert('login-error', '❌ No verified affiliate account found for this email. Please register first.');
+      sessionMetadata.failedAttempts++;
+      btn.disabled = false; btn.textContent = 'Send Login OTP →';
+      return;
+    }
+
+    loginAffData = affiliate;
+
+    // Create OTP
+    const otpData = await dbCreateOtp(email, affiliate.name || '');
+    loginOtpId = otpData.id;
+
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'initial',
+      email,
+      success: true
+    });
+
+    document.getElementById('login-email-display').textContent = email;
+    document.getElementById('login-step-1').classList.remove('active');
+    document.getElementById('login-step-2').classList.add('active');
+    showAlert('login-info', `✓ OTP created for ${email}. Check your inbox.`, 'info');
+  } catch (err) {
+    console.error('loginSendOtp error:', err);
+    sessionMetadata.failedAttempts++;
+    // Provide a clear error — not a raw JSON parse error
+    const msg = err.message || 'Something went wrong. Please check your Supabase configuration.';
+    showAlert('login-error', `❌ ${msg}`);
+  }
+  btn.disabled = false; btn.textContent = 'Send Login OTP →';
+}
+
+async function loginVerify() {
+  hideAlert('login-error'); hideAlert('login-info');
+  const code = getOtp('login-otp-grid');
+  if (code.length < 6) {
+    showAlert('login-error', '❌ Please enter the complete 6-digit OTP.');
+    return;
+  }
+
+  const btn = document.getElementById('login-verify-btn');
+  btn.disabled = true; btn.textContent = 'Verifying…';
+
+  try {
+    await dbVerifyOtp(loginOtpId, code);
+
+    // Fetch fresh affiliate data
+    let affiliate = loginAffData;
+    try {
+      affiliate = await dbGetAffiliateById(loginAffData.id);
+    } catch (e) {
+      console.warn('Could not refresh affiliate data, using cached:', e.message);
+    }
+
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'verification',
+      success: true
+    });
+
+    storeAffiliate(affiliate);
+    window.location.href = 'dashboard.html';
+  } catch (err) {
+    console.error('loginVerify error:', err);
+    sessionMetadata.failedAttempts++;
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'verification',
+      success: false,
+      error: err.message
+    });
+    showAlert('login-error', `❌ ${err.message}`);
+  }
+  btn.disabled = false; btn.textContent = 'Login →';
+}
+
+async function loginResend() {
+  hideAlert('login-error'); hideAlert('login-info');
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  try {
+    // Check security before resending
+    const ip = await getUserIpAddress();
+    if (ip && await isIpBlocked(ip)) {
+      const blockInfo = await getIpBlockInfo(ip);
+      showIpBlockedModal(blockInfo);
+      return;
+    }
+
+    const otpCount = await countOtpRequestsFromIp(ip);
+    if (otpCount >= MAX_OTP_PER_DAY) {
+      const riskAssessment = assessUserRisk(null, otpCount);
+      sessionMetadata.failedAttempts++;
+      showAlert('login-error', `❌ You've reached the maximum OTP requests for today (${MAX_OTP_PER_DAY}). Please try again tomorrow.`);
+      if (ip) await blockIpWithMetadata(ip, 'OTP abuse - exceeded 10 requests per day', riskAssessment, null, otpCount);
+      showIpBlockedModal(await getIpBlockInfo(ip));
+      return;
+    }
+
+    const otpData = await dbCreateOtp(email, loginAffData?.name || '');
+    loginOtpId = otpData.id;
+    clearOtp('login-otp-grid');
+    sessionMetadata.otpRequests.push({
+      timestamp: new Date().toISOString(),
+      type: 'resend',
+      success: true
+    });
+    showAlert('login-info', '✓ New OTP sent. Check your inbox.', 'info');
+  } catch (err) {
+    sessionMetadata.failedAttempts++;
+    showAlert('login-error', `❌ Failed to resend: ${err.message}`);
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+//  STORAGE HELPERS
+// ════════════════════════════════════════════════════════════
+function storeAffiliate(data) {
+  const str = JSON.stringify(data);
+  setCookie('cs_affiliate', str, 7);
+  localStorage.setItem('cs_affiliate', str);
+  setCookie('cs_affiliate_token', btoa(data.affiliate_email + ':' + Date.now()), 7);
+  localStorage.setItem('cs_affiliate_token', btoa(data.affiliate_email + ':' + Date.now()));
+}
+
+// ════════════════════════════════════════════════════════════
+//  BOOTSTRAP
+// ════════════════════════════════════════════════════════════
+(function boot() {
+  try {
+    // Initialize session metadata
+    initializeSessionMetadata();
+
+    const loader = document.getElementById('app-loading');
+    
+    // Hide loader immediately
+    loader.classList.add('hidden');
+    setTimeout(() => { 
+      loader.style.display = 'none'; 
+    }, 450);
+
+    // Safety timeout: force hide loader after 5 seconds if something is blocking
+    setTimeout(() => {
+      loader.classList.add('hidden');
+      loader.style.display = 'none';
+      console.warn('⚠️  Loader timeout reached - forcing display');
+    }, 5000);
+
+    // Debug: Log environment status
+    console.log('📋 Environment Status:');
+    console.log(`  Supabase URL: ${SUPA_URL ? '✅ Configured' : '❌ Missing'}`);
+    console.log(`  Supabase Key: ${SUPA_KEY ? '✅ Configured' : '❌ Missing'}`);
+    console.log(`  Supabase Status: ${supabaseReady ? '✅ Ready' : '❌ Not Ready'}`);
+    console.log(`  reCAPTCHA Site Key: ${RECAPTCHA_SITE_KEY.startsWith('##') ? '❌ Not Injected' : '✅ Injected'}`);
+    console.log(`  reCAPTCHA Script: ${window.grecaptcha ? '✅ Loaded' : '⏳ Loading...'}`);
+    
+    // If Supabase not ready, show the config banner and option to configure
+    if (!supabaseReady) {
+      console.warn('⚠️  Supabase not configured - user will need to configure credentials');
+      const banner = document.getElementById('noConfigBanner');
+      if (banner) banner.classList.add('show');
+    }
+
+    // Wire up CTA buttons
+    const ob = () => openModal('onboardModal');
+    const lg = () => openModal('loginModal');
+    const elements = {
+      'loginBtn': lg,
+      'joinBtn': ob,
+      'heroJoinBtn': ob,
+      'heroLoginBtn': lg,
+      'rewardsCta': ob,
+      'ctaJoin': ob,
+      'ctaLogin': lg
+    };
+    
+    for (const [id, handler] of Object.entries(elements)) {
+      const el = document.getElementById(id);
+      if (el) el.onclick = handler;
+    }
+
+    // If already logged in, swap Apply button for Dashboard link
+    try {
+      const stored = localStorage.getItem('cs_affiliate') || getCookie('cs_affiliate');
+      if (stored) {
+        const aff = JSON.parse(stored);
+        if (aff?.id) {
+          const joinBtn = document.getElementById('joinBtn');
+          if (joinBtn) joinBtn.outerHTML = `<a href="dashboard.html" class="btn btn-accent">My Dashboard →</a>`;
+        }
+      }
+    } catch (_) {}
+  } catch (error) {
+    console.error('❌ Bootstrap error:', error);
+    // Still hide loader on error
+    const loader = document.getElementById('app-loading');
+    if (loader) {
+      loader.classList.add('hidden');
+      loader.style.display = 'none';
+    }
+  }
+})();
+</script>
+</body>
+</html>

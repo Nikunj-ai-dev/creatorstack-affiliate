@@ -1,0 +1,46 @@
+[build]
+  command = "node inject-env.js"
+  publish = "."
+  functions = "api"
+
+[build.environment]
+  NODE_VERSION = "18"
+
+# API Redirects - Map /api/ calls to Netlify Functions
+[[redirects]]
+  from = "/api/verify-recaptcha"
+  to = "/.netlify/functions/verify-recaptcha"
+  status = 200
+  force = false
+
+# Environment variables required for security features
+# Set these in Netlify Dashboard: Site settings → Build & deploy → Environment
+[env.production]
+  [env.production.context]
+    # Frontend Variables (injected into HTML files)
+    # SUPABASE_URL - Your Supabase project URL
+    # SUPABASE_ANON_KEY - Your Supabase anonymous/public key
+    # RECAPTCHA_SITE_KEY - Your reCAPTCHA v3 site key from Google Console
+    
+    # Server-side Variables (used in serverless functions)
+    # RECAPTCHA_SECRET_KEY - Your reCAPTCHA v3 secret key (KEEP PRIVATE!)
+    # SUPABASE_SERVICE_ROLE_KEY - Your Supabase service role key (KEEP PRIVATE!)
+
+# ═══════════════════════════════════════════════════════════════════
+# HOW TO SET ENVIRONMENT VARIABLES IN NETLIFY:
+# ═══════════════════════════════════════════════════════════════════
+# 
+# 1. Go to: https://app.netlify.com/sites/[YOUR_SITE]/settings/deploys
+# 2. Click "Build & deploy" → "Environment"
+# 3. Click "Edit variables"
+# 4. Add these environment variables:
+#
+#    SUPABASE_URL = https://your-project.supabase.co
+#    SUPABASE_ANON_KEY = eyJ...
+#    SUPABASE_SERVICE_ROLE_KEY = eyJ... (KEEP SECRET!)
+#    RECAPTCHA_SITE_KEY = 6LfZ1QMt... (public key)
+#    RECAPTCHA_SECRET_KEY = 6LfZ1QCK... (KEEP SECRET!)
+#
+# 5. Trigger a redeploy to apply changes
+# 
+# ═══════════════════════════════════════════════════════════════════
